@@ -50,6 +50,13 @@
   .step b{color:var(--accent-dark);font-size:13px;letter-spacing:.6px;text-transform:uppercase}
   .step h3{font-size:16px;margin:6px 0 4px}
   .step p{font-size:14px;color:#333d47}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .chips button{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer}
+  .chips button.on{background:var(--steel);color:#fff;border-color:var(--steel)}
+  .banner{background:#fdf3d7;border:1px solid #ecd28a;border-radius:12px;padding:16px 20px;margin-bottom:22px;font-size:15.5px}
+  .banner b{color:#7a5a06}
+  .wa-float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 18px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:20}
+  .wa-float:hover{background:#1eb856}
   .terms{background:var(--steel);color:#dbe3ea;border-radius:14px;padding:26px;margin:34px 0 10px}
   .terms h3{color:#fff;margin-bottom:8px}
   .terms ul{margin-left:18px;font-size:14.5px}
@@ -89,6 +96,8 @@
   <div class="wrap">
     <h2>Export catalogue</h2>
     <p class="sub">Our proven lines — the parts that turn over in the Gulf: AC, actuators, sensors and electrical for American vehicles. Every quote is priced delivered and valid 7 days. Send the part numbers you move and we will price them against your current landed cost.</p>
+    <div class="banner"><b>Our promise:</b> if we can't beat your current landed cost by a real margin, we tell you straight — no quote, no games. That's why traders switch.</div>
+    <div class="chips" id="chips"></div>
     <div class="grid" id="cards"></div>
   </div>
 </section>
@@ -131,6 +140,8 @@
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/17272367201?text=Please%20send%20a%20delivered%20quote%20for%20US%20auto%20parts" target="_blank" rel="noopener">WhatsApp us</a>
+
 <script>
 const parts = [
   {tag:"AC Compressors", name:"AC Compressor with Clutch — Four Seasons 198381", pn:"Four Seasons 198381 · 10S17F style, 6-groove", fit:"Chevrolet Silverado 1500–4500, GMC Sierra, Cadillac — 2014–2019 V8. The Gulf's #1 wear item: heat-driven demand, new with warranty."},
@@ -144,7 +155,12 @@ const parts = [
   {tag:"Your List", name:"Your fast movers, priced", pn:"Any US part number", fit:"Moving something we don't list? Send the part numbers and quantities — if we can beat your landed cost by a real margin, you'll get a quote. If we can't, we'll tell you straight."}
 ];
 const wa = n => "https://wa.me/17272367201?text=" + encodeURIComponent("Please send a delivered quote for: " + n);
-document.getElementById('cards').innerHTML = parts.map(p => `
+const cats = ["All", ...new Set(parts.map(p => p.tag))];
+const chipsEl = document.getElementById('chips');
+const cardsEl = document.getElementById('cards');
+function render(cat){
+  chipsEl.innerHTML = cats.map(c => `<button class="${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+  cardsEl.innerHTML = parts.filter(p => cat==="All" || p.tag===cat).map(p => `
   <div class="card">
     <span class="tag">${p.tag}</span>
     <h3>${p.name}</h3>
@@ -152,6 +168,9 @@ document.getElementById('cards').innerHTML = parts.map(p => `
     <p class="fit">${p.fit}</p>
     <div class="row"><span class="price">Delivered pricing on request</span><a class="quote" href="${wa(p.name)}" target="_blank" rel="noopener">Get quote →</a></div>
   </div>`).join('');
+  chipsEl.querySelectorAll('button').forEach(b => b.onclick = () => render(b.dataset.cat));
+}
+render("All");
 </script>
 </body>
 </html>
