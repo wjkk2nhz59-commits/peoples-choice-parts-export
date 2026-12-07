@@ -37,13 +37,16 @@
   .sub{color:var(--muted);max-width:720px;margin-bottom:26px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .card img.ph{width:100%;height:180px;object-fit:cover;border-radius:8px;background:#eef1f4;display:block}
   .card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:#fdf3d7;color:#7a5a06;padding:4px 9px;border-radius:20px}
   .card h3{font-size:17px;line-height:1.35}
   .card .pn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted)}
   .card .fit{font-size:14px;color:#333d47}
-  .card .row{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
+  .card .row{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
   .card .price{font-size:13px;color:var(--ok);font-weight:700}
-  .card a.quote{font-size:13px;font-weight:700;color:var(--accent-dark);text-decoration:none}
+  .card .price .amt{font-size:16px}
+  .card .price .plabel{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .card a.quote{font-size:13px;font-weight:700;color:var(--accent-dark);text-decoration:none;white-space:nowrap}
   .card a.quote:hover{text-decoration:underline}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -63,7 +66,7 @@
   .terms li{margin:4px 0}
   footer{padding:36px 0 48px;color:var(--muted);font-size:13.5px}
   footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
-  @media(max-width:640px){.hero h1{font-size:31px}}
+  @media(max-width:640px){.hero h1{font-size:31px}.card img.ph{height:160px}}
 </style>
 </head>
 <body>
@@ -142,17 +145,54 @@
 
 <a class="wa-float" href="https://wa.me/17272367201?text=Please%20send%20a%20delivered%20quote%20for%20US%20auto%20parts" target="_blank" rel="noopener">WhatsApp us</a>
 
+<!--
+  PHOTO SOURCE MANIFEST (v2) — every card photo below carries its source page in a
+  comment in the rendered card markup as well. "Real" = photo of the exact part.
+  "Category" = representative photo of the part class, used where no exact-part
+  photo is published by the manufacturer/distributor.
+  1. Four Seasons 198381 — REAL — https://www.partsgeek.com/v77ygwc-chevrolet-silverado-1500-ac-compressor.html
+  2. A-Premium APACC534 — REAL — https://a-premium.com/product/a-premium-2016-ram-1500-ac-compressor-5-7l-v8-apacc534
+  3. Replacement 497-294 — REAL — https://www.partsgeek.com/wblg8b6-jeep-grand-cherokee-ac-compressor.html
+  4. AC Compressors range card — CATEGORY (Four Seasons 168343 compressor) — https://www.partsgeek.com/ndlk22c-chevrolet-tahoe-ac-compressor.html
+  5. Dorman 600-202 — REAL — https://www.partsgeek.com/r9zb2rw-dodge-ram-3500-4wd-actuator.html
+  6. Dorman 917-500 — REAL — https://www.partsgeek.com/mgnt8r3-dodge-ram-2500-4wd-axle-actuator-housing.html
+  7. Motorcraft JL3Z2C190D — CATEGORY (F-150 rear ABS sensor set; Ford/Summit/Tasca publish no usable photo of this exact part) — https://www.partsgeek.com/catalog/2018/ford/f150/brake/abs_speed_sensor.html
+  8. Autopart Premium APABS2897 — REAL — https://www.partsgeek.com/q4cts3s-jeep-wrangler-abs-speed-sensor.html
+  9. Autopart Premium APABS2154 rear set — REAL — https://www.partsgeek.com/1c6r8mt-chevrolet-silverado-1500-abs-speed-sensor-set.html
+  10. Sensors & Electrical range card — CATEGORY (Motorcraft BRAB-533 ABS sensor) — https://www.partsgeek.com/rqml3pz-ford-f150-abs-speed-sensor.html
+  11. GM Genuine 84143540 — REAL — https://www.partsgeek.com/yz2r1y7-chevrolet-silverado-1500-alternator.html
+  12. Replacement 911-226 — REAL — https://www.partsgeek.com/nqssy4w-ram-1500-classic-alternator.html
+  13. Delphi FG1832 — REAL — https://www.partsgeek.com/ftcgnzp-chevrolet-silverado-1500-fuel-pump.html
+  14. Autopart Premium APSTR005 — REAL — https://www.partsgeek.com/55bmhc2-chevrolet-silverado-1500-starter.html
+  15. Dorman 926-959 — REAL — https://www.partsgeek.com/nh89t82-jeep-cherokee-oil-filter-housing.html
+  16. CSF 3846 — REAL — https://www.partsgeek.com/gbproducts/AC/129927-05768484.html
+  17. A1 Cardone 96-8740 — REAL — https://www.partsgeek.com/6ksy5p8-chevrolet-silverado-1500-power-steering-pump.html
+  18. Mopar 82215136AD — REAL (kit tabletop photo; Quadratec lists the kit under current Mopar # 82219141AA, which supersedes 82215136AD) — https://www.quadratec.com/products/mopar-led-headlamp-pair-jeep-wrangler-jl
+  19. Your List card — CATEGORY (F-150 ABS sensor set, representative fast mover) — https://www.partsgeek.com/catalog/2018/ford/f150/brake/abs_speed_sensor.html
+  Delivered prices shown on the 10 priced cards are the TABLE A target delivered
+  ranges from ~/workspace/research_notes/dubai-parts-pricebook-20261207/report.md.
+-->
 <script>
 const parts = [
-  {tag:"AC Compressors", name:"AC Compressor with Clutch — Four Seasons 198381", pn:"Four Seasons 198381 · 10S17F style, 6-groove", fit:"Chevrolet Silverado 1500–4500, GMC Sierra, Cadillac — 2014–2019 V8. The Gulf's #1 wear item: heat-driven demand, new with warranty."},
-  {tag:"AC Compressors", name:"AC Compressors — full US range", pn:"Four Seasons · ACDelco · Denso · UAC", fit:"Ford F-150, Silverado/Sierra, Tahoe/Yukon, Jeep Grand Cherokee, RAM 1500. Send your compressor numbers — we price the whole class."},
-  {tag:"Actuators", name:"4WD Actuator — Dorman 600-202", pn:"Dorman 600-202", fit:"Front axle disconnect actuator for GM 4WD trucks and SUVs. Proven mover in Sharjah's American-truck trade."},
-  {tag:"Actuators", name:"Actuator Housing — Dorman 917-500", pn:"Dorman 917-500", fit:"High-turnover Dorman actuator line. Bulk filler that rides with every pallet — priced by the case."},
-  {tag:"Sensors & Electrical", name:"ABS Wheel Speed Sensor — Motorcraft JL3Z2C190D", pn:"Motorcraft JL3Z2C190D (BRAB532)", fit:"Ford F-150 front ABS sensor. OEM Motorcraft, priced below UAE retail by a wide margin in volume."},
-  {tag:"Sensors & Electrical", name:"Sensors & Electrical — Motorcraft / ACDelco", pn:"Motorcraft · ACDelco · Standard Motor Products", fit:"ABS sensors, ignition, switches and modules for Ford and GM fleets. Send your fast-moving numbers for a delivered price."},
-  {tag:"Alternators", name:"Alternator 170A — GM Genuine 84143540", pn:"ACDelco / GM Genuine 84143540", fit:"Silverado / Sierra 2014–2019. New OEM with warranty — quoted against confirmed new-part orders."},
-  {tag:"Jeep & 4x4", name:"LED Headlamp Kit — Mopar 82215136AD", pn:"Mopar 82215136AD / 82219141AA", fit:"Jeep Wrangler JL / Gladiator JT LED headlamp kit, pair. Genuine Mopar — account pricing on confirmed orders."},
-  {tag:"Your List", name:"Your fast movers, priced", pn:"Any US part number", fit:"Moving something we don't list? Send the part numbers and quantities — if we can beat your landed cost by a real margin, you'll get a quote. If we can't, we'll tell you straight."}
+  {tag:"AC Compressors", name:"AC Compressor with Clutch — Four Seasons 198381", pn:"Four Seasons 198381 · 10S17F style, 6-groove", fit:"Chevrolet Silverado 1500–4500, GMC Sierra, Cadillac — 2014–2019 V8. The Gulf's #1 wear item: heat-driven demand, new with warranty.", img:"https://www.partsgeek.com/assets/dimage/full/1509094.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/v77ygwc-chevrolet-silverado-1500-ac-compressor.html", price:null},
+  {tag:"AC Compressors", name:"AC Compressor — A-Premium APACC534", pn:"A-Premium APACC534", fit:"RAM 1500 2014–2018, 5.7L HEMI. New compressor with clutch — Gulf heat makes this a year-round mover.", img:"https://media.a-premium.com/eXQtcHJvZC1tZWRpYS1hc3NldHM=/MjAyMi9pdGVtL2ltYWdlL0FDQy9VU0FDQzI5MTgyLUMvMjAyNTEwMjEtMS1VU0FDQzI5MTgyLUMyX3dpZHRoXzE2MDBfaGVpZ2h0XzE2MDAuanBn?width=400&height=400&fit=contain", src:"REAL product photo · Source: https://a-premium.com/product/a-premium-2016-ram-1500-ac-compressor-5-7l-v8-apacc534", price:"$291–310"},
+  {tag:"AC Compressors", name:"AC Compressor — Replacement 497-294", pn:"Replacement 497-294", fit:"Jeep Grand Cherokee 2016–2022, 3.6L Pentastar. New compressor, priced delivered under the trader's own import cost.", img:"https://www.partsgeek.com/assets/products/full/R1CCDW79.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/wblg8b6-jeep-grand-cherokee-ac-compressor.html", price:"$219–233"},
+  {tag:"AC Compressors", name:"AC Compressors — full US range", pn:"Four Seasons · ACDelco · Denso · UAC", fit:"Ford F-150, Silverado/Sierra, Tahoe/Yukon, Jeep Grand Cherokee, RAM 1500. Send your compressor numbers — we price the whole class.", img:"https://www.partsgeek.com/assets/products/full/QDY0MTTL.jpg", src:"CATEGORY image (Four Seasons 168343 compressor) · Source: https://www.partsgeek.com/ndlk22c-chevrolet-tahoe-ac-compressor.html", price:null},
+  {tag:"Actuators", name:"4WD Actuator — Dorman 600-202", pn:"Dorman 600-202", fit:"Front axle disconnect actuator for GM 4WD trucks and SUVs. Proven mover in Sharjah's American-truck trade.", img:"https://www.partsgeek.com/assets/dimage/full/1010929.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/r9zb2rw-dodge-ram-3500-4wd-actuator.html", price:null},
+  {tag:"Actuators", name:"Actuator Housing — Dorman 917-500", pn:"Dorman 917-500", fit:"High-turnover Dorman actuator line. Bulk filler that rides with every pallet — priced by the case.", img:"https://www.partsgeek.com/assets/dimage/full/1062448.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/mgnt8r3-dodge-ram-2500-4wd-axle-actuator-housing.html", price:null},
+  {tag:"Sensors & Electrical", name:"ABS Wheel Speed Sensor — Motorcraft JL3Z2C190D", pn:"Motorcraft JL3Z2C190D (BRAB532)", fit:"Ford F-150 rear-left ABS sensor. OEM Motorcraft, priced below UAE retail by a wide margin in volume.", img:"https://www.partsgeek.com/assets/products/full/6ZC17R23.jpg?92bbc", src:"CATEGORY image (F-150 rear ABS sensor set — no usable photo of this exact Motorcraft part is published) · Source: https://www.partsgeek.com/catalog/2018/ford/f150/brake/abs_speed_sensor.html", price:null},
+  {tag:"Sensors & Electrical", name:"ABS Wheel Speed Sensor, Front — Autopart Premium APABS2897", pn:"Autopart Premium APABS2897", fit:"Jeep Wrangler JL 2018–2023, front. High-turnover sensor — priced by the case for pallet volume.", img:"https://www.partsgeek.com/assets/products/full/QPY69RCK.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/q4cts3s-jeep-wrangler-abs-speed-sensor.html", price:"$78–83"},
+  {tag:"Sensors & Electrical", name:"ABS Wheel Speed Sensor Set, Rear (Pair) — Autopart Premium", pn:"Autopart Premium APABS2154 · rear left + right pair", fit:"Chevrolet Silverado 1500 2014–2019. Sold as a pair — bulk filler that rides with every GM pallet.", img:"https://www.partsgeek.com/assets/products/full/BR1CCVRC.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/1c6r8mt-chevrolet-silverado-1500-abs-speed-sensor-set.html", price:"$54–58"},
+  {tag:"Sensors & Electrical", name:"Sensors & Electrical — Motorcraft / ACDelco", pn:"Motorcraft · ACDelco · Standard Motor Products", fit:"ABS sensors, ignition, switches and modules for Ford and GM fleets. Send your fast-moving numbers for a delivered price.", img:"https://www.partsgeek.com/assets/products/full/81QXBJJH.jpg", src:"CATEGORY image (Motorcraft BRAB-533 ABS sensor) · Source: https://www.partsgeek.com/rqml3pz-ford-f150-abs-speed-sensor.html", price:null},
+  {tag:"Alternators", name:"Alternator 170A — GM Genuine 84143540", pn:"ACDelco / GM Genuine 84143540", fit:"Silverado / Sierra 2014–2019. New OEM with warranty — quoted against confirmed new-part orders.", img:"https://www.partsgeek.com/assets/dimage/full/1637681.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/yz2r1y7-chevrolet-silverado-1500-alternator.html", price:null},
+  {tag:"Alternators", name:"Alternator 220A — Replacement 911-226", pn:"Replacement 911-226 · 220 amp, new", fit:"RAM 1500 2014–2018, 5.7L. New high-output 220-amp alternator — the unit the Gulf fleet spec calls for.", img:"https://www.partsgeek.com/assets/products/full/KQGYCZ6Y.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/nqssy4w-ram-1500-classic-alternator.html", price:"$217–230"},
+  {tag:"Fuel System", name:"Fuel Pump Module — Delphi FG1832", pn:"Delphi FG1832 · replaces ACDelco M100264", fit:"Chevrolet Silverado 1500 / GMC Sierra 1500 2014–2018, 5.3L. Genuine Delphi at a fraction of the OE catalogue price — our strongest line.", img:"https://www.partsgeek.com/assets/dimage/full/1559193.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/ftcgnzp-chevrolet-silverado-1500-fuel-pump.html", price:"$352–374"},
+  {tag:"Starters", name:"Starter Motor — Autopart Premium APSTR005", pn:"Autopart Premium APSTR005 · 1.7 kW, 12V, 10-tooth", fit:"Chevrolet Silverado 1500 / GMC Sierra 1500 2014–2018. New starter, delivered below the UAE exact-fit asking price.", img:"https://www.partsgeek.com/assets/products/full/VDF9GH04.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/55bmhc2-chevrolet-silverado-1500-starter.html", price:"$156–166"},
+  {tag:"Engine", name:"Aluminum Oil Filter Housing Kit — Dorman 926-959", pn:"Dorman 926-959 · OE FIX aluminum upgrade", fit:"3.6L Pentastar — Jeep, Dodge, Chrysler 2011+. The genuine Dorman unit shelves in Dubai at $517; our delivered price is roughly half that.", img:"https://www.partsgeek.com/assets/products/full/ZTNWSJP7.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/nh89t82-jeep-cherokee-oil-filter-housing.html", price:"$247–262"},
+  {tag:"Cooling", name:"Radiator — CSF 3846", pn:"CSF 3846", fit:"Ford F-150 2015–2020. Heavy-duty replacement radiator. Bulky freight — pallet orders only.", img:"https://www.partsgeek.com/assets/dimage/full/05768484-1704803.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/gbproducts/AC/129927-05768484.html", price:"$190–210"},
+  {tag:"Steering", name:"Power Steering Pump, New — A1 Cardone 96-8740", pn:"A1 Cardone 96-8740 · brand new, not remanufactured", fit:"Silverado / Sierra / Tahoe 2007–2013. Brand-new pump with warranty — not a reman, not used.", img:"https://www.partsgeek.com/assets/dimage/full/1398248.jpg", src:"REAL product photo · Source: https://www.partsgeek.com/6ksy5p8-chevrolet-silverado-1500-power-steering-pump.html", price:"$138–147"},
+  {tag:"Jeep & 4x4", name:"LED Headlamp Kit — Mopar 82215136AD", pn:"Mopar 82215136AD / 82219141AA", fit:"Jeep Wrangler JL / Gladiator JT LED headlamp kit, pair. Genuine Mopar — account pricing on confirmed orders.", img:"https://www.quadratec.com/sites/default/files/styles/product_zoomed/public/product_images/mopar-led-headlamp-jl-jt-82215136ad-tabletop.jpg", src:"REAL product photo · Source: https://www.quadratec.com/products/mopar-led-headlamp-pair-jeep-wrangler-jl", price:null},
+  {tag:"Your List", name:"Your fast movers, priced", pn:"Any US part number", fit:"Moving something we don't list? Send the part numbers and quantities — if we can beat your landed cost by a real margin, you'll get a quote. If we can't, we'll tell you straight.", img:"https://www.partsgeek.com/assets/products/full/GKCD1K90.jpg?1a0c5", src:"CATEGORY image (F-150 ABS sensor set, representative fast mover) · Source: https://www.partsgeek.com/catalog/2018/ford/f150/brake/abs_speed_sensor.html", price:null}
 ];
 const wa = n => "https://wa.me/17272367201?text=" + encodeURIComponent("Please send a delivered quote for: " + n);
 const cats = ["All", ...new Set(parts.map(p => p.tag))];
@@ -161,12 +201,16 @@ const cardsEl = document.getElementById('cards');
 function render(cat){
   chipsEl.innerHTML = cats.map(c => `<button class="${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
   cardsEl.innerHTML = parts.filter(p => cat==="All" || p.tag===cat).map(p => `
+  <!-- Photo: ${p.src} -->
   <div class="card">
+    <img class="ph" src="${p.img}" alt="${p.name}" loading="lazy">
     <span class="tag">${p.tag}</span>
     <h3>${p.name}</h3>
     <div class="pn">${p.pn}</div>
     <p class="fit">${p.fit}</p>
-    <div class="row"><span class="price">Delivered pricing on request</span><a class="quote" href="${wa(p.name)}" target="_blank" rel="noopener">Get quote →</a></div>
+    <div class="row">${p.price
+      ? `<span class="price"><span class="amt">${p.price}</span><span class="plabel">Delivered Jebel Ali, USD</span></span>`
+      : `<span class="price">Delivered pricing on request</span>`}<a class="quote" href="${wa(p.name)}" target="_blank" rel="noopener">Get quote →</a></div>
   </div>`).join('');
   chipsEl.querySelectorAll('button').forEach(b => b.onclick = () => render(b.dataset.cat));
 }
